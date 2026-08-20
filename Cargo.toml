@@ -1,0 +1,28 @@
+[package]
+name = "quotadeck"
+version = "0.1.0"
+edition = "2021"
+description = "Panel local de cuotas multi-cuenta para Claude, Codex, Kimi y Grok"
+
+[dependencies]
+eframe = { version = "0.36", default-features = false, features = ["glow", "default_fonts"] }
+egui = "0.36"
+chrono = "0.4"
+serde = { version = "1", features = ["derive"] }
+anyhow = "1"
+
+# `windows-sys` genera una cantidad enorme de código y con debuginfo completo
+# hace que rustc se quede sin memoria en esta máquina. Las tablas de línea
+# alcanzan para tener backtraces útiles y bajan el pico de memoria muy por
+# debajo del punto de quiebre.
+[profile.dev]
+debug = 0
+
+[profile.dev.package."*"]
+debug = false
+opt-level = 0
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+strip = true
